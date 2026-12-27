@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Humo Infinito</title>
+<meta name="description" content="Juego incremental en primera persona para Windows: fuma, tira la colilla y monta una fábrica que lo haga por ti hasta llenar una sala con 100.000.">
+<meta property="og:title" content="Humo Infinito">
+<meta property="og:description" content="Fuma, tira la colilla y monta una fábrica que lo haga por ti.">
+<meta property="og:image" content="img/fabrica.jpg">
+<style>
+@font-face{font-family:Nunito;src:url(Nunito.ttf);font-weight:200 1000;font-display:swap}
+:root{--yeso:#c9a56b;--yeso-osc:#8a6a3c;--pintura:#1f5a54;--pintura-osc:#123733;--noche:#0f0e0c;--brasa:#ffb852;--papel:#f3ead8;--cinta:#e0a51b}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{background:var(--noche);color:var(--papel);font:500 1.0625rem/1.6 Nunito,system-ui,sans-serif}
+.ancho{width:min(1120px,100% - 40px);margin-inline:auto}
+h1,h2{font-weight:900;line-height:1.02;text-wrap:balance}
+a{color:inherit}
+.portada{position:relative;min-height:min(92vh,820px);display:flex;align-items:flex-end;background:url(img/fabrica.jpg) center/cover;isolation:isolate}
+.portada::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(15,14,12,.15),rgba(15,14,12,.35) 40%,rgba(15,14,12,.95))}
+.portada .ancho{padding:140px 0 64px}
+h1{font-size:clamp(3.2rem,10vw,7.5rem);text-transform:uppercase;letter-spacing:-.02em}
+.lema{font-size:clamp(1.15rem,2.2vw,1.45rem);max-width:34ch;margin:18px 0 30px;text-wrap:pretty}
+.botones{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-block;padding:14px 24px;border-radius:8px;font-weight:800;text-decoration:none;border:2px solid var(--brasa);transition:background .15s,color .15s}
+.btn.lleno{background:var(--brasa);color:#241503}
+.btn.lleno:hover{background:#ffcb7d}
+.btn:not(.lleno):hover{background:rgba(255,184,82,.16)}
+.btn:focus-visible{outline:3px solid var(--papel);outline-offset:3px}
+.idioma{position:absolute;top:20px;right:20px;padding:8px 14px;border-radius:8px;background:rgba(15,14,12,.72);font-weight:700;text-decoration:none}.idioma:hover{background:var(--noche)}
+.nota{margin-top:16px;font-size:.95rem;color:#cdbfa6}
+.cinta{height:58px;border-block:7px solid var(--cinta);background:repeating-linear-gradient(90deg,#1c1c1d 0 22px,#29292a 22px 26px);background-size:26px 100%;overflow:hidden;position:relative;animation:cinta 1s linear infinite}
+.cinta i{position:absolute;top:50%;width:46px;height:9px;border-radius:3px;background:linear-gradient(90deg,#d98d3f 0 62%,#f4eee2 62% 88%,#4c4742 88%);animation:viaja 16s linear infinite}
+@keyframes cinta{to{background-position:26px 0}}
+@keyframes viaja{from{left:-60px}to{left:calc(100% + 60px)}}
+.pared{background:linear-gradient(180deg,var(--yeso) 0 46%,#e8dcc0 46% calc(46% + 8px),var(--pintura) calc(46% + 8px));color:#20160a;padding:84px 0 92px}
+.pared h2{font-size:clamp(2.1rem,5vw,3.6rem);text-transform:uppercase;max-width:18ch}
+.pared .intro{max-width:56ch;margin:16px 0 44px;font-weight:600}
+.fotos{display:grid;grid-template-columns:1.55fr 1fr;gap:26px 26px;color:var(--papel)}
+figure img{width:100%;display:block;border-radius:6px;aspect-ratio:16/9;object-fit:cover;box-shadow:0 14px 34px rgba(0,0,0,.42)}
+.fotos figure:nth-child(4n+2) img,.fotos figure:nth-child(4n+3) img{aspect-ratio:auto;height:100%}
+.fotos figure{display:flex;flex-direction:column}
+.fotos figure img{flex:1;min-height:0}
+figcaption{padding-top:10px;font-weight:600;max-width:48ch}
+.versiones{padding:92px 0}
+.versiones h2{font-size:clamp(1.9rem,4vw,2.8rem);margin-bottom:34px}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:14px 16px 14px 0;border-bottom:1px solid #3a342b;vertical-align:top}
+thead th{font-size:1.25rem;font-weight:900;color:var(--brasa)}
+tbody th{font-weight:600;color:#cdbfa6;width:34%}
+.versiones .botones{margin-top:32px}
+.req{background:var(--pintura-osc);padding:64px 0}
+.req .ancho{display:grid;grid-template-columns:1fr 1fr;gap:40px}
+.req h2{font-size:1.5rem;margin-bottom:12px}
+footer{padding:36px 0 48px;color:#a99c86;font-size:.95rem}
+@media(max-width:760px){.fotos,.req .ancho{grid-template-columns:1fr}.fotos figure img{height:auto!important;aspect-ratio:16/9!important}.pared{background:linear-gradient(180deg,var(--yeso) 0 340px,#e8dcc0 340px 348px,var(--pintura) 348px)}th,td{padding-right:10px}}
+@media(prefers-reduced-motion:reduce){.cinta,.cinta i{animation:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header class="portada">
+  <a class="idioma" href="en.html" lang="en">English</a>
+  <div class="ancho">
+    <h1>Humo Infinito</h1>
+    <p class="lema">Hay un tubo lleno de cigarros y una sala vacía. Fuma, tira la colilla y monta una fábrica que lo haga por ti.</p>
+    <div class="botones">
+      <a class="btn lleno" href="https://github.com/Chikilin30/humo-infinito/releases/latest/download/HumoInfinito-Prueba.zip">Descargar la prueba gratis</a>
+      <a class="btn" href="#versiones">Qué trae el juego completo</a>
+    </div>
+    <p class="nota">Para Windows. Solo para mayores de 18: sale tabaco y otras drogas.</p>
+  </div>
+</header>
+<div class="cinta" aria-hidden="true"><i style="animation-delay:-1s;margin-top:-10px"></i><i style="animation-delay:-4s"></i><i style="animation-delay:-6.5s;margin-top:-14px"></i><i style="animation-delay:-10s;margin-top:3px"></i><i style="animation-delay:-13s;margin-top:-7px"></i></div>
+<main>
+<section class="pared">
+  <div class="ancho">
+    <h2>Llena la sala con 100.000 colillas</h2>
+    <p class="intro">Empiezas con uno en la mano. Cada calada da humo, y con el humo compras cosas en el monitor de la pared: una cajetilla, una cinta, máquinas que fuman solas.</p>
+    <div class="fotos">
+      <figure><img src="img/maquinas.jpg" alt="Autofumadores con sus brazos cargadores junto a la cinta transportadora" loading="lazy"><figcaption>Las máquinas gastan lo que llevan en el cargador. Lo rellenas tú, o le compras un brazo robótico y un dron que le lleve los paquetes.</figcaption></figure>
+      <figure><img src="img/espejo.jpg" alt="El jugador reflejado en el espejo con un peto vaquero" loading="lazy"><figcaption>En el espejo te cambias de ropa y le pones a tu cara la foto que quieras.</figcaption></figure>
+      <figure><img src="img/liar.jpg" alt="Mesita de liar con la barra de pulso" loading="lazy"><figcaption>En la mesita lías a mano. Si te sale bien, ese cigarro vale mucho más.</figcaption></figure>
+      <figure><img src="img/colillas.jpg" alt="Montones de colillas en el suelo de la sala" loading="lazy"><figcaption>Cada colilla que tiras se queda en el suelo, con su física: las pateas, las barres o las haces volar con un petardo.</figcaption></figure>
+    </div>
+  </div>
+</section>
+<section class="versiones" id="versiones">
+  <div class="ancho">
+    <h2>Pruébalo antes de comprarlo</h2>
+    <table>
+      <thead><tr><td></td><th scope="col">Prueba</th><th scope="col">Juego completo</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Precio</th><td>Gratis</td><td>1,50 €, próximamente en itch.io</td></tr>
+        <tr><th scope="row">Meta</th><td>3.000 colillas</td><td>100.000 colillas</td></tr>
+        <tr><th scope="row">Salas</th><td>La del tubo y la de colillas</td><td>También el almacén, el taller y el vertedero</td></tr>
+        <tr><th scope="row">Autofumadores</th><td>Hasta 4</td><td>Hasta 22</td></tr>
+        <tr><th scope="row">Fumables</th><td>6</td><td>8</td></tr>
+        <tr><th scope="row">Escoba, extintor e incendios</th><td>No</td><td>Sí</td></tr>
+      </tbody>
+    </table>
+    <div class="botones">
+      <a class="btn lleno" href="https://github.com/Chikilin30/humo-infinito/releases/latest/download/HumoInfinito-Prueba.zip">Descargar la prueba gratis</a>
+    </div>
+  </div>
+</section>
+<section class="req">
+  <div class="ancho">
+    <div><h2>Para instalarlo</h2><p>Descomprime el .zip entero en una carpeta y abre el .exe. El .pck tiene que quedarse a su lado. Como el archivo no lleva firma, Windows puede avisarte la primera vez que lo abras.</p></div>
+    <div><h2>Qué necesitas</h2><p>Windows de 64 bits, una tarjeta gráfica compatible con Vulkan, teclado y ratón. Si va justo, baja la calidad en el menú de pausa.</p></div>
+  </div>
+</section>
+</main>
+<footer><div class="ancho">Hecho con Godot. Modelos, sonidos y música CC0 de Poly Haven, Kenney, MakeHuman y OpenGameArt. Fumar mata: esto es solo un juego.</div></footer>
+</body>
+</html>

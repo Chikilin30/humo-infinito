@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Infinite Smoke</title>
+<meta name="description" content="A first-person incremental game for Windows: smoke, throw the butt and build a factory that does it for you until a room holds 100,000 of them.">
+<meta property="og:title" content="Infinite Smoke">
+<meta property="og:description" content="Smoke, throw the butt and build a factory that does it for you.">
+<meta property="og:image" content="img/en/fabrica.jpg">
+<style>
+@font-face{font-family:Nunito;src:url(Nunito.ttf);font-weight:200 1000;font-display:swap}
+:root{--yeso:#c9a56b;--yeso-osc:#8a6a3c;--pintura:#1f5a54;--pintura-osc:#123733;--noche:#0f0e0c;--brasa:#ffb852;--papel:#f3ead8;--cinta:#e0a51b}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{background:var(--noche);color:var(--papel);font:500 1.0625rem/1.6 Nunito,system-ui,sans-serif}
+.ancho{width:min(1120px,100% - 40px);margin-inline:auto}
+h1,h2{font-weight:900;line-height:1.02;text-wrap:balance}
+a{color:inherit}
+.portada{position:relative;min-height:min(92vh,820px);display:flex;align-items:flex-end;background:url(img/en/fabrica.jpg) center/cover;isolation:isolate}
+.portada::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(15,14,12,.15),rgba(15,14,12,.35) 40%,rgba(15,14,12,.95))}
+.portada .ancho{padding:140px 0 64px}
+h1{font-size:clamp(3.2rem,10vw,7.5rem);text-transform:uppercase;letter-spacing:-.02em}
+.lema{font-size:clamp(1.15rem,2.2vw,1.45rem);max-width:34ch;margin:18px 0 30px;text-wrap:pretty}
+.botones{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-block;padding:14px 24px;border-radius:8px;font-weight:800;text-decoration:none;border:2px solid var(--brasa);transition:background .15s,color .15s}
+.btn.lleno{background:var(--brasa);color:#241503}
+.btn.lleno:hover{background:#ffcb7d}
+.btn:not(.lleno):hover{background:rgba(255,184,82,.16)}
+.btn:focus-visible{outline:3px solid var(--papel);outline-offset:3px}
+.idioma{position:absolute;top:20px;right:20px;padding:8px 14px;border-radius:8px;background:rgba(15,14,12,.72);font-weight:700;text-decoration:none}.idioma:hover{background:var(--noche)}
+.nota{margin-top:16px;font-size:.95rem;color:#cdbfa6}
+.cinta{height:58px;border-block:7px solid var(--cinta);background:repeating-linear-gradient(90deg,#1c1c1d 0 22px,#29292a 22px 26px);background-size:26px 100%;overflow:hidden;position:relative;animation:cinta 1s linear infinite}
+.cinta i{position:absolute;top:50%;width:46px;height:9px;border-radius:3px;background:linear-gradient(90deg,#d98d3f 0 62%,#f4eee2 62% 88%,#4c4742 88%);animation:viaja 16s linear infinite}
+@keyframes cinta{to{background-position:26px 0}}
+@keyframes viaja{from{left:-60px}to{left:calc(100% + 60px)}}
+.pared{background:linear-gradient(180deg,var(--yeso) 0 46%,#e8dcc0 46% calc(46% + 8px),var(--pintura) calc(46% + 8px));color:#20160a;padding:84px 0 92px}
+.pared h2{font-size:clamp(2.1rem,5vw,3.6rem);text-transform:uppercase;max-width:18ch}
+.pared .intro{max-width:56ch;margin:16px 0 44px;font-weight:600}
+.fotos{display:grid;grid-template-columns:1.55fr 1fr;gap:26px 26px;color:var(--papel)}
+figure img{width:100%;display:block;border-radius:6px;aspect-ratio:16/9;object-fit:cover;box-shadow:0 14px 34px rgba(0,0,0,.42)}
+.fotos figure:nth-child(4n+2) img,.fotos figure:nth-child(4n+3) img{aspect-ratio:auto;height:100%}
+.fotos figure{display:flex;flex-direction:column}
+.fotos figure img{flex:1;min-height:0}
+figcaption{padding-top:10px;font-weight:600;max-width:48ch}
+.versiones{padding:92px 0}
+.versiones h2{font-size:clamp(1.9rem,4vw,2.8rem);margin-bottom:34px}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:14px 16px 14px 0;border-bottom:1px solid #3a342b;vertical-align:top}
+thead th{font-size:1.25rem;font-weight:900;color:var(--brasa)}
+tbody th{font-weight:600;color:#cdbfa6;width:34%}
+.versiones .botones{margin-top:32px}
+.req{background:var(--pintura-osc);padding:64px 0}
+.req .ancho{display:grid;grid-template-columns:1fr 1fr;gap:40px}
+.req h2{font-size:1.5rem;margin-bottom:12px}
+footer{padding:36px 0 48px;color:#a99c86;font-size:.95rem}
+@media(max-width:760px){.fotos,.req .ancho{grid-template-columns:1fr}.fotos figure img{height:auto!important;aspect-ratio:16/9!important}.pared{background:linear-gradient(180deg,var(--yeso) 0 340px,#e8dcc0 340px 348px,var(--pintura) 348px)}th,td{padding-right:10px}}
+@media(prefers-reduced-motion:reduce){.cinta,.cinta i{animation:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header class="portada">
+  <a class="idioma" href="index.html" lang="es">Español</a>
+  <div class="ancho">
+    <h1>Infinite Smoke</h1>
+    <p class="lema">There is a tube full of cigarettes and an empty room. Smoke, throw the butt and build a factory that does it for you.</p>
+    <div class="botones">
+      <a class="btn lleno" href="https://github.com/Chikilin30/humo-infinito/releases/latest/download/InfiniteSmoke-Demo.zip">Download the free demo</a>
+      <a class="btn" href="#versiones">What the full game adds</a>
+    </div>
+    <p class="nota">For Windows. Adults only (18+): it shows tobacco and other drugs.</p>
+  </div>
+</header>
+<div class="cinta" aria-hidden="true"><i style="animation-delay:-1s;margin-top:-10px"></i><i style="animation-delay:-4s"></i><i style="animation-delay:-6.5s;margin-top:-14px"></i><i style="animation-delay:-10s;margin-top:3px"></i><i style="animation-delay:-13s;margin-top:-7px"></i></div>
+<main>
+<section class="pared">
+  <div class="ancho">
+    <h2>Fill the room with 100,000 butts</h2>
+    <p class="intro">You start with one in your hand. Every drag gives you smoke, and smoke buys things on the TV by the wall: a pack, a conveyor belt, machines that smoke by themselves.</p>
+    <div class="fotos">
+      <figure><img src="img/en/maquinas.jpg" alt="Auto-smokers with their loader arms next to the conveyor belt" loading="lazy"><figcaption>The machines burn through whatever is in their magazine. Refill it yourself, or buy a robotic arm and a drone to bring it packs.</figcaption></figure>
+      <figure><img src="img/en/espejo.jpg" alt="The player reflected in the mirror wearing dungarees" loading="lazy"><figcaption>At the mirror you change clothes and use any picture you like as your face.</figcaption></figure>
+      <figure><img src="img/en/liar.jpg" alt="Rolling table with the timing bar" loading="lazy"><figcaption>At the little table you roll your own. Do it well and that cigarette is worth a lot more.</figcaption></figure>
+      <figure><img src="img/en/colillas.jpg" alt="Cigarette butts all over the floor of the room" loading="lazy"><figcaption>Every butt you throw stays on the floor, physics and all: kick them, sweep them or blow them up with a firecracker.</figcaption></figure>
+    </div>
+  </div>
+</section>
+<section class="versiones" id="versiones">
+  <div class="ancho">
+    <h2>Try it before you buy it</h2>
+    <table>
+      <thead><tr><td></td><th scope="col">Demo</th><th scope="col">Full game</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Price</th><td>Free</td><td>€1.50, coming soon to itch.io</td></tr>
+        <tr><th scope="row">Goal</th><td>3,000 butts</td><td>100,000 butts</td></tr>
+        <tr><th scope="row">Rooms</th><td>Tube room and butt room</td><td>Plus the storeroom, the workshop and the dump</td></tr>
+        <tr><th scope="row">Auto-smokers</th><td>Up to 4</td><td>Up to 22</td></tr>
+        <tr><th scope="row">Things to smoke</th><td>6</td><td>8</td></tr>
+        <tr><th scope="row">Broom, extinguisher and fires</th><td>No</td><td>Yes</td></tr>
+      </tbody>
+    </table>
+    <div class="botones">
+      <a class="btn lleno" href="https://github.com/Chikilin30/humo-infinito/releases/latest/download/InfiniteSmoke-Demo.zip">Download the free demo</a>
+    </div>
+  </div>
+</section>
+<section class="req">
+  <div class="ancho">
+    <div><h2>How to install it</h2><p>Unzip everything into a folder and open the .exe. The .pck file has to stay next to it. The file is not signed, so Windows may warn you the first time you open it.</p></div>
+    <div><h2>What you need</h2><p>64-bit Windows, a graphics card that supports Vulkan, a keyboard and a mouse. If it struggles, lower the quality in the pause menu.</p></div>
+  </div>
+</section>
+</main>
+<footer><div class="ancho">Made with Godot. CC0 models, sounds and music from Poly Haven, Kenney, MakeHuman and OpenGameArt. Smoking kills: this is only a game.</div></footer>
+</body>
+</html>
